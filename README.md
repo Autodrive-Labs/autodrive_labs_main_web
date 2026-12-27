@@ -89,6 +89,20 @@ pnpm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+### Waitlist setup
+
+Signups are saved to a Google Sheet through a small Apps Script.
+
+1. Create a Google Sheet, then open **Extensions > Apps Script**.
+2. Replace the code there with [`scripts/waitlist-sheet.gs`](scripts/waitlist-sheet.gs) and save.
+3. In **Project Settings > Script properties**, add `WAITLIST_SECRET` with a long random value.
+4. Choose **Deploy > New deployment > Web app**. Set *Execute as* to **Me** and *Who has access* to **Anyone**, then deploy and approve access.
+5. Copy `.env.example` to `.env.local`. Set `WAITLIST_SHEET_URL` to the web app URL (it ends in `/exec`) and `WAITLIST_SHEET_SECRET` to the same secret.
+
+The script adds a `Waitlist` tab on the first signup and skips emails already listed.
+
+In production, the container needs the same two variables at runtime, for example with `docker run --env-file`. Without them the form shows an error instead of accepting the signup.
+
 ### Production Build
 
 ```bash

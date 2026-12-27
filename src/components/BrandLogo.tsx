@@ -45,12 +45,12 @@ export function BrandLogo() {
       {/* Wordmark */}
       <span className="flex flex-col">
         <span
-          className="text-[22px] font-bold leading-[1.15] tracking-[-0.02em] text-[#0A1A2F]"
+          className="whitespace-nowrap text-[22px] max-[311px]:text-[18px] font-bold leading-[1.15] tracking-[-0.02em] text-[#0A1A2F]"
           style={{ fontFamily: "var(--font-sans)" }}
         >
           AutoDrive Labs
         </span>
-        <span className="text-[12.5px] leading-[1.3] text-[#64748B]">
+        <span className="whitespace-nowrap text-[12.5px] max-[311px]:text-[10.5px] leading-[1.3] text-[#64748B]">
           Your Business, On Autopilot.
         </span>
       </span>

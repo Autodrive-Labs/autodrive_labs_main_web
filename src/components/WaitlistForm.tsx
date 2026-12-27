@@ -61,6 +61,7 @@ export function WaitlistForm() {
         </label>
         <input
           id="waitlist-email"
+          data-cursor="hide"
           name="email"
           type="email"
           autoComplete="email"
@@ -74,12 +75,13 @@ export function WaitlistForm() {
           }}
           placeholder="Business email"
           disabled={status === "submitting"}
-          className="w-full min-w-0 bg-transparent text-[15px] text-[#0B1222] placeholder:text-[#64748B]/90 focus:outline-none disabled:opacity-60"
+          className="w-full min-w-0 bg-transparent text-[16px] text-[#0B1222] placeholder:text-[#64748B]/90 focus:outline-none disabled:opacity-60"
         />
         <button
           type="submit"
+          data-cursor="magnet"
           disabled={status === "submitting"}
-          className="notify-gradient-btn shrink-0 h-[48px] px-5 sm:px-7 rounded-full text-[14.5px] font-semibold text-white tracking-[-0.01em] transition-all duration-200 active:scale-[0.98] disabled:opacity-70 cursor-pointer"
+          className="notify-gradient-btn shrink-0 h-[48px] px-5 max-[311px]:px-3.5 sm:px-7 rounded-full text-[14.5px] font-semibold text-white tracking-[-0.01em] transition-[scale,opacity] duration-200 active:scale-[0.98] disabled:opacity-70 cursor-pointer"
         >
           <span className="relative z-10 inline-flex items-center gap-2">
             <span>{status === "submitting" ? "Joining..." : "Notify Me"}</span>

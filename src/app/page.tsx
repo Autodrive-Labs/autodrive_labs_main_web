@@ -1,6 +1,7 @@
 import { AutopilotHeadline } from "@/components/AutopilotHeadline";
 import { AutopilotStage } from "@/components/AutopilotStage";
 import { BrandLogo } from "@/components/BrandLogo";
+import { CursorEffects } from "@/components/CursorEffects";
 import { PhoneShowcase } from "@/components/PhoneShowcase";
 import { WaitlistForm } from "@/components/WaitlistForm";
 
@@ -21,7 +22,7 @@ const CAPABILITIES = [
 
 export default function HomePage() {
   return (
-    <AutopilotStage className="relative min-h-dvh lg:h-dvh w-full bg-[#FAFBFD] text-[#0B1222] overflow-x-clip lg:overflow-hidden">
+    <AutopilotStage className="relative min-h-dvh locked:h-dvh w-full bg-[#FAFBFD] text-[#0B1222] overflow-x-clip locked:overflow-hidden">
       {/* Ambient architectural lighting canvas */}
       <div
         className="pointer-events-none fixed inset-0"
@@ -34,7 +35,7 @@ export default function HomePage() {
 
       {/* Subtle architectural structural lines */}
       <div
-        className="pointer-events-none fixed inset-0 hidden lg:block"
+        className="pointer-events-none absolute inset-0 hidden lg:block"
         aria-hidden="true"
       >
         {/* Center vertical hairline with soft edge fade */}
@@ -47,14 +48,14 @@ export default function HomePage() {
         />
         {/* Top horizontal header hairline */}
         <div
-          className="absolute inset-x-0 top-[88px] h-px"
+          className="absolute inset-x-0 top-[calc(88px*var(--ui))] h-px"
           style={{
             background:
               "linear-gradient(to right, transparent 0%, #E2E8F0 8%, #E2E8F0 92%, transparent 100%)",
           }}
         />
         {/* Architectural intersection crosshair */}
-        <div className="absolute left-1/2 top-[88px] -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 flex items-center justify-center">
+        <div className="absolute left-1/2 top-[calc(88px*var(--ui))] -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 flex items-center justify-center">
           <span className="absolute h-2.5 w-px bg-[#CBD5E1]" />
           <span className="absolute w-2.5 h-px bg-[#CBD5E1]" />
         </div>
@@ -66,17 +67,19 @@ export default function HomePage() {
         aria-hidden="true"
       />
 
+      <CursorEffects />
+
       {/* Main Split Container */}
-      <main className="relative z-10 mx-auto flex min-h-dvh lg:h-dvh w-full max-w-[1440px] flex-col lg:flex-row">
+      <main className="relative z-10 mx-auto flex min-h-dvh locked:h-dvh w-full max-w-[calc(1440px*var(--ui))] flex-col lg:flex-row">
         {/* LEFT COLUMN: Brand Header & Hero Copy + Waitlist Form */}
-        <section className="flex w-full lg:w-1/2 flex-col justify-between px-6 sm:px-12 lg:px-16 xl:px-24 pt-6 pb-8 lg:py-6">
+        <section className="flex w-full lg:w-1/2 flex-col justify-between px-6 sm:px-12 lg:px-16 xl:px-24 pt-[calc(24px*var(--ui))] pb-8 lg:pb-6">
           {/* Top Brand Lockup */}
-          <header className="w-full max-w-[540px] mx-auto lg:mx-0 pb-4 flex items-center justify-between">
+          <header className="ui-scale origin-top-left w-full max-w-[540px] mx-auto lg:mx-0 pb-4 flex items-center justify-between">
             <BrandLogo />
           </header>
 
           {/* Center Hero Content */}
-          <div className="w-full max-w-[540px] mx-auto lg:mx-0 my-auto py-6 lg:py-0">
+          <div className="ui-scale origin-left w-full max-w-[540px] mx-auto lg:mx-0 my-auto py-6 locked:py-0">
             <p className="text-[15px] font-semibold text-[#1D4ED8]">
               Coming soon
             </p>
@@ -89,9 +92,9 @@ export default function HomePage() {
               operations with total autonomy.
             </p>
 
-            <ul className="my-[clamp(16px,3.4dvh,32px)] grid max-w-[536px] grid-cols-3 divide-x divide-[#D5DEEB] text-[13px] sm:text-[14px] font-semibold leading-[1.35] text-[#0B1222]">
+            <ul className="my-[clamp(16px,3.4dvh,32px)] grid max-w-[536px] grid-cols-3 divide-x max-[311px]:grid-cols-1 max-[311px]:gap-2.5 max-[311px]:divide-x-0 divide-[#D5DEEB] text-[13px] sm:text-[14px] font-semibold leading-[1.35] text-[#0B1222]">
               {CAPABILITIES.map(({ label, path }) => (
-                <li key={label} className="px-3 first:pl-0 last:pr-0 sm:px-5">
+                <li key={label} className="px-3 first:pl-0 last:pr-0 sm:px-5 max-[311px]:flex max-[311px]:gap-2.5 max-[311px]:px-0">
                   <svg
                     width="22"
                     height="22"
@@ -101,7 +104,7 @@ export default function HomePage() {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="mb-2 lg:[@media(max-height:700px)]:hidden"
+                    className="mb-2 max-[311px]:mb-0 lg:[@media(max-height:700px)]:hidden"
                     aria-hidden="true"
                   >
                     <path d={path} />
@@ -122,7 +125,7 @@ export default function HomePage() {
         {/* RIGHT COLUMN: Titanium Phone Mockup & Floating Glass Cards */}
         <section
           aria-label="AutoDrive Agent Engine live preview"
-          className="relative flex w-full lg:w-1/2 lg:h-full items-center justify-center px-4 sm:px-8 lg:px-10 py-6 lg:py-0"
+          className="relative flex w-full lg:w-1/2 items-center justify-center px-4 sm:px-8 lg:px-10 py-6 lg:py-0"
         >
           <PhoneShowcase />
         </section>

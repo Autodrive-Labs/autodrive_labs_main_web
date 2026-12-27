@@ -68,7 +68,8 @@ export function AutopilotHeadline() {
         gsap.killTweensOf(el);
       },
       onDrag() {
-        const travel = el.offsetWidth - el.offsetHeight;
+        const box = el.getBoundingClientRect();
+        const travel = box.width - box.height;
         p = gsap.utils.clamp(0, 1, startP + (this.x - this.startX) / travel);
         gsap.set(el, { "--p": p });
       },
@@ -97,6 +98,7 @@ export function AutopilotHeadline() {
           ref={track}
           type="button"
           role="switch"
+          data-cursor="wrap"
           aria-checked={on}
           aria-label="Autopilot preview"
           className="autopilot-switch"
@@ -122,7 +124,11 @@ export function AutopilotHeadline() {
               ))}
             </svg>
           </span>
-          <span className="autopilot-knob" />
+          <span className="autopilot-knob">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 7-5 5 5 5M15 7l5 5-5 5" />
+            </svg>
+          </span>
         </button>
       </span>
       <span className="block whitespace-nowrap" aria-hidden="true">

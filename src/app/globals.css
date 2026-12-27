@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Desktop layout that fits the window without scrolling. Shorter windows keep the
+   two columns but scroll, so nothing is cut off. */
+@custom-variant locked (@media (min-width: 1024px) and (min-height: 640px));
+
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -17,7 +21,7 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (min-height: 640px) {
   html,
   body {
     height: 100%;
@@ -25,44 +29,87 @@
   }
 }
 
-/* Below 640px only the right card column shows, so the phone fits unscaled. */
+/* Enlarges the whole composition on big monitors. */
+:root {
+  --ui: 1;
+}
+
+@media (min-width: 1800px) and (min-height: 900px) {
+  :root {
+    --ui: 1.15;
+  }
+}
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+  :root {
+    --ui: 1.5;
+  }
+}
+
+@media (min-width: 3600px) and (min-height: 1900px) {
+  :root {
+    --ui: 2.2;
+  }
+}
+
+.ui-scale {
+  scale: var(--ui);
+}
+
+/* The mockup has fixed pixel sizes, so it is scaled to fit instead of reflowed.
+   Below 640px only the right card column shows. */
 .phone-stage-scale {
+  --stage: 1;
+  flex-shrink: 0;
+  transform: scale(calc(var(--stage) * var(--ui)));
   transform-origin: center;
+}
+
+@media (max-width: 351px) {
+  .phone-stage-scale {
+    --stage: 0.88;
+  }
+}
+
+@media (max-width: 311px) {
+  .phone-stage-scale {
+    --stage: 0.76;
+  }
 }
 
 @media (min-width: 640px) {
   .phone-stage-scale {
-    transform: scale(0.92);
+    --stage: 0.92;
   }
 }
 
 @media (min-width: 1024px) {
   .phone-stage-scale {
-    transform: scale(0.84);
+    --stage: 0.84;
   }
 }
 
 @media (min-width: 1280px) {
   .phone-stage-scale {
-    transform: scale(0.95);
+    --stage: 0.95;
   }
 }
 
 @media (min-width: 1024px) and (max-height: 860px) {
   .phone-stage-scale {
-    transform: scale(0.84);
+    --stage: 0.84;
   }
 }
 
 @media (min-width: 1024px) and (max-height: 760px) {
   .phone-stage-scale {
-    transform: scale(0.77);
+    --stage: 0.77;
   }
 }
 
 @media (min-width: 1024px) and (max-height: 670px) {
   .phone-stage-scale {
-    transform: scale(0.67);
+    --stage: 0.67;
   }
 }
 
@@ -161,7 +208,8 @@
 
 /* Hero headline. Sized by width and height so three lines fit short desktops. */
 .hero-headline {
-  font-size: clamp(38px, 12.8vw, 72px);
+  /* The height limit only matters on phones held sideways. */
+  font-size: clamp(34px, min(12.8vw, 15svh), 72px);
 }
 
 @media (min-width: 1024px) {
@@ -262,6 +310,13 @@
   user-select: none;
 }
 
+/* Extends the touch area above and below the track. */
+.autopilot-switch::after {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+
 .autopilot-switch:focus-visible {
   outline: 3px solid #2563eb;
   outline-offset: 4px;
@@ -298,6 +353,18 @@
   transition: scale 0.2s ease-out;
 }
 
+.autopilot-knob svg {
+  display: block;
+  width: 72%;
+  height: 100%;
+  margin: auto;
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .autopilot-switch:hover .autopilot-knob {
   scale: 1.08;
 }
@@ -328,6 +395,119 @@
   60% {
     opacity: 0.35;
   }
+}
+
+/* Cursor effects. CursorEffects sets the positions; grey while autopilot is off. */
+[data-autopilot] {
+  --signal: #2563eb;
+}
+
+[data-autopilot="off"] {
+  --signal: #8a97ab;
+}
+
+/* A round window onto a blue copy of the grid. The background moves against the
+   box, so its lines stay on top of .right-architectural-grid. */
+.cursor-glow {
+  --size: 460px;
+  --grid-x: 0px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  transform: translate(
+    calc(var(--mx, 0px) - var(--size) / 2),
+    calc(var(--my, 0px) - var(--size) / 2)
+  );
+  background-image:
+    linear-gradient(to right, var(--signal) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--signal) 1px, transparent 1px),
+    linear-gradient(
+      color-mix(in srgb, var(--signal) 22%, transparent),
+      color-mix(in srgb, var(--signal) 22%, transparent)
+    );
+  background-size: 136px 136px;
+  background-position: calc(var(--grid-x) - var(--mx, 0px) + var(--size) / 2)
+    calc(var(--size) / 2 - var(--my, 0px));
+  mask-image: radial-gradient(circle closest-side, #000, transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+
+.cursor-glow[data-visible] {
+  opacity: 0.5;
+}
+
+@media (min-width: 1024px) {
+  .cursor-glow {
+    --grid-x: 50vw;
+  }
+}
+
+.cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cursor-ring,
+.cursor-dot,
+.cursor-ripple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  opacity: 0;
+}
+
+.cursor-ring {
+  border: 1.5px solid var(--signal);
+  transition:
+    opacity 0.25s ease-out,
+    border-color 0.3s ease-out;
+}
+
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--signal);
+  transition:
+    opacity 0.2s ease-out,
+    background-color 0.3s ease-out;
+}
+
+.cursor-layer[data-visible] .cursor-ring {
+  opacity: 0.75;
+}
+
+.cursor-layer[data-visible] .cursor-dot {
+  opacity: 1;
+}
+
+.cursor-layer[data-mode="hide"] :is(.cursor-ring, .cursor-dot),
+.cursor-layer:is([data-mode="wrap"], [data-mode="magnet"]) .cursor-dot {
+  opacity: 0;
+}
+
+.cursor-ripple {
+  width: 1100px;
+  height: 1100px;
+  border: 3px solid #2563eb;
+  background: radial-gradient(
+    circle closest-side,
+    transparent 55%,
+    rgba(37, 99, 235, 0.22)
+  );
+}
+
+/* Turns to face the cursor. Cards shift by their own --depth on top of this. */
+.phone-tilt {
+  position: relative;
+  transform: perspective(1200px) rotateX(calc(var(--ty, 0) * -5deg))
+    rotateY(calc(var(--tx, 0) * 7deg));
 }
 
 /* Showcase motion. Entrances animate `translate`/`opacity` and the idle float
@@ -414,6 +594,7 @@
 }
 
 .showcase-card {
+  translate: calc(var(--tx, 0) * var(--depth)) calc(var(--ty, 0) * var(--depth));
   animation:
     cardEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--enter-delay, 0s)
       backwards,
