@@ -64,7 +64,8 @@ autodrivelabs_main_web/
 │   │   ├── api/
 │   │   │   └── waitlist/
 │   │   │       └── route.ts       # Waitlist POST endpoint
-│   │   ├── favicon.ico
+│   │   ├── favicon.ico            # Custom AD monogram ICO favicon
+│   │   ├── icon.svg               # Vector AD circuit monogram app icon
 │   │   ├── globals.css            # Theme tokens, glassmorphism, titanium bezel, animations
 │   │   ├── layout.tsx             # Root layout, fonts, and metadata
 │   │   └── page.tsx               # Main Coming Soon split landing page

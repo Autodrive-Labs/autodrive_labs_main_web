@@ -1,0 +1,29 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#132248" />
+      <stop offset="55%" stop-color="#0B132B" />
+      <stop offset="100%" stop-color="#060B19" />
+    </linearGradient>
+    <linearGradient id="trace" x1="10" y1="48" x2="48" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded obsidian badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="#1E3A8A" stroke-opacity="0.55" stroke-width="2" />
+
+  <!-- Geometric A -->
+  <path d="M11.5 47L24.5 18.5C25.3 16.8 26.9 15.8 28.7 15.8H30.2L17.4 47H11.5Z" fill="#F8FAFC" />
+  <path d="M29.2 15.8H32.6L37.8 34.2H33L29.2 21.8L25.1 31.4H20.8L29.2 15.8Z" fill="#F8FAFC" />
+
+  <!-- Geometric D -->
+  <path d="M33.2 17.6H42.6C51.2 17.6 56.5 23.4 56.5 32C56.5 40.6 51.2 46.4 42.6 46.4H29.4L32.8 41.4H42.2C47.8 41.4 51.2 37.6 51.2 32C51.2 26.4 47.8 22.6 42.2 22.6H34.7L33.2 17.6Z" fill="#F8FAFC" />
+
+  <!-- Electric Blue Circuit Trace & Nodes -->
+  <path d="M10 46L21.5 36.8H31L39.6 28.2" stroke="url(#trace)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="24.8" cy="34.4" r="3.4" fill="#0B132B" stroke="#60A5FA" stroke-width="2.2" />
+  <circle cx="40.2" cy="29.4" r="3.7" fill="#0B132B" stroke="#3B82F6" stroke-width="2.2" />
+  <circle cx="40.2" cy="29.4" r="1.4" fill="#93C5FD" />
+</svg>
