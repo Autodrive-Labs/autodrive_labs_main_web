@@ -159,6 +159,177 @@
     inset 0 -1px 1px rgba(255, 255, 255, 0.18);
 }
 
+/* Hero headline. Sized by width and height so three lines fit short desktops. */
+.hero-headline {
+  font-size: clamp(38px, 12.8vw, 72px);
+}
+
+@media (min-width: 1024px) {
+  .hero-headline {
+    font-size: clamp(40px, min(5.2vw, 8.4dvh), 78px);
+  }
+}
+
+/* Autopilot states. AutopilotStage sets data-autopilot and GSAP animates these
+   from 0 (off) to 1 (on): --p knob position, --lit headline, --awake phone.
+   They default to 1, so the page is complete without JavaScript. */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --lit {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --awake {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@media (scripting: enabled) {
+  [data-autopilot="off"] .autopilot-switch {
+    --p: 0;
+  }
+
+  [data-autopilot="off"] :is(.autopilot-on, .autopilot-letter) {
+    --lit: 0;
+  }
+
+  [data-autopilot="off"] [data-wake] {
+    --awake: 0;
+  }
+}
+
+/* Fades to pale grey but stays opaque, so the phone frame never shows through. */
+[data-wake] {
+  filter: grayscale(calc(1 - var(--awake)))
+    contrast(calc(0.5 + 0.5 * var(--awake)))
+    brightness(calc(1.33 - 0.33 * var(--awake)));
+}
+
+[data-autopilot="on"] .when-off,
+[data-autopilot="off"] .when-on {
+  display: none;
+}
+
+/* Loops rest while off. The card's entrance still plays; only its float stops. */
+[data-autopilot="off"]
+  :is(
+    .animate-wave-bar,
+    .animate-ping,
+    .animate-pulse,
+    .signal-ring,
+    .pipeline-node,
+    .spark-ping,
+    .qr-scan-line
+  ),
+[data-autopilot="off"] .pipeline-rail::after {
+  animation-play-state: paused;
+}
+
+[data-autopilot="off"] .showcase-card {
+  animation-play-state: running, paused;
+}
+
+.autopilot-on {
+  color: color-mix(in srgb, #0b1222 calc(var(--lit) * 100%), #8a97ab);
+}
+
+.autopilot-letter {
+  --blue: color-mix(in srgb, #2b66ff calc(var(--i) * 100%), #1744c9);
+  display: inline-block;
+  color: color-mix(in srgb, var(--blue) calc(var(--lit) * 100%), #0b1222);
+}
+
+/* Fills the line, so it ends flush with "Your Business,". */
+.autopilot-switch {
+  position: relative;
+  container-type: inline-size;
+  flex: 1;
+  height: 0.7em;
+  margin-top: 0.07em;
+  margin-left: 0.2em;
+  border-radius: 9999px;
+  background: #d3dceb;
+  box-shadow: 0 18px 36px -12px rgb(37 99 235 / calc(0.55 * var(--p)));
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.autopilot-switch:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 4px;
+}
+
+.autopilot-fill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 0.3em;
+  border-radius: inherit;
+  background: linear-gradient(100deg, #0d2160 0%, #1744c9 45%, #2b66ff 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(9, 24, 71, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.18);
+  clip-path: inset(
+    0 calc((1 - var(--p)) * (100% - 0.7em)) 0 0 round 9999px
+  );
+  opacity: calc(var(--p) * 8);
+}
+
+.autopilot-knob {
+  position: absolute;
+  top: 0.08em;
+  right: 0.08em;
+  width: 0.54em;
+  height: 0.54em;
+  border-radius: 9999px;
+  background: linear-gradient(160deg, #ffffff, #e3ebf9);
+  box-shadow: 0 3px 10px rgba(9, 24, 71, 0.4);
+  /* Not `transform`: the hover scale would multiply the offset. */
+  translate: calc((1 - var(--p)) * (0.7em - 100cqw));
+  transition: scale 0.2s ease-out;
+}
+
+.autopilot-switch:hover .autopilot-knob {
+  scale: 1.08;
+}
+
+.autopilot-switch:active .autopilot-knob {
+  scale: 0.94;
+}
+
+.autopilot-chevrons {
+  height: 0.32em;
+  overflow: visible;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.autopilot-chevrons path {
+  opacity: 0.35;
+  animation: chevronFlow 2.2s ease-in-out infinite;
+}
+
+@keyframes chevronFlow {
+  25% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.35;
+  }
+}
+
 /* Showcase motion. Entrances animate `translate`/`opacity` and the idle float
    animates `transform`, so both can run on the same card. */
 @keyframes floatSlow {
@@ -222,29 +393,10 @@
   }
 }
 
-@keyframes drawLine {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
 @keyframes sparkPing {
   to {
     opacity: 0;
     transform: scale(2.4);
-  }
-}
-
-@keyframes fillBar {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes lineReveal {
-  from {
-    opacity: 0;
-    translate: 0 8px;
   }
 }
 
@@ -329,7 +481,7 @@
 
 .draw-line {
   stroke-dasharray: 1;
-  animation: drawLine 1.8s ease-out 1.2s backwards;
+  stroke-dashoffset: calc(1 - var(--awake));
 }
 
 .spark-ping {
@@ -340,19 +492,12 @@
 
 .progress-fill {
   transform-origin: left;
-  animation: fillBar 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s backwards;
+  transform: scaleX(var(--awake));
 }
 
+/* Lines appear one after another as the card wakes. */
 .transcript-line {
-  animation: lineReveal 0.6s ease-out 1.1s backwards;
-}
-
-.transcript-line:nth-child(2) {
-  animation-delay: 1.9s;
-}
-
-.transcript-line:nth-child(3) {
-  animation-delay: 2.7s;
+  opacity: calc(var(--awake) * 3 - var(--line));
 }
 
 .qr-scan-line {
@@ -368,16 +513,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .autopilot-chevrons path,
   .phone-enter,
   .showcase-card,
   .animate-wave-bar,
   .signal-ring,
   .pipeline-rail::after,
   .pipeline-node,
-  .draw-line,
   .spark-ping,
-  .progress-fill,
-  .transcript-line,
   .qr-scan-line {
     animation: none;
   }

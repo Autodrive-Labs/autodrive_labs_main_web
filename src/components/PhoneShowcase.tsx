@@ -18,9 +18,9 @@ function AgentPipeline() {
       className="absolute top-[140px] left-[150px] z-10 hidden h-[452px] w-12 -translate-x-1/2 flex-col items-center justify-between sm:flex"
       aria-hidden="true"
     >
-      <div className="pipeline-rail" />
+      <div className="pipeline-rail" data-wake="0" />
       {PIPELINE_STEPS.map((step, idx) => (
-        <div key={step.label} className="relative flex flex-col items-center gap-1">
+        <div key={step.label} data-wake={idx} className="relative flex flex-col items-center gap-1">
           <span
             className="pipeline-node"
             style={{ animationDelay: `${idx * 1.2}s` }}
@@ -142,11 +142,12 @@ export function PhoneShowcase() {
                     AutoDrive Agent Engine
                   </div>
                   <div className="mt-1 flex items-center gap-1.5 text-[11px] font-medium text-[#475569]">
-                    <span className="relative flex h-2 w-2">
+                    <span className="relative flex h-2 w-2" data-wake="0">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
                     </span>
-                    <span>System Live • 99.9% Autonomy</span>
+                    <span className="when-on">System Live • 99.9% Autonomy</span>
+                    <span className="when-off">Paused • Manual mode</span>
                   </div>
                 </div>
                 <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[9.5px] font-semibold tracking-wider uppercase text-slate-500 shadow-2xs">
@@ -169,7 +170,7 @@ export function PhoneShowcase() {
         {/* LEFT COLUMN: decision, CRM and workflow cards (needs tablet width) */}
         <div className="absolute top-[124px] -left-[115px] xl:-left-[150px] z-20 hidden sm:flex w-[240px] flex-col gap-4">
           {/* FLOATING CARD 1: Top-Left Pill ("AI Agent Decision: Bounded") */}
-          <div style={{ "--enter-delay": "0.55s" } as React.CSSProperties}
+          <div data-wake="1" style={{ "--enter-delay": "0.55s" } as React.CSSProperties}
             className="showcase-card from-left w-fit self-end glass-floating-card rounded-xl px-3.5 py-2 flex items-center gap-2.5">
             <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gradient-to-br from-blue-50 to-blue-100/80 text-[#2563EB] ring-1 ring-blue-600/10">
               <svg
@@ -194,7 +195,7 @@ export function PhoneShowcase() {
           </div>
 
           {/* FLOATING CARD 3: Middle-Left ("CRM SYNC") */}
-          <div style={{ "--enter-delay": "0.7s" } as React.CSSProperties}
+          <div data-wake="2" style={{ "--enter-delay": "0.7s" } as React.CSSProperties}
             className="showcase-card from-left glass-floating-card rounded-2xl p-4">
             <div className="text-[9.5px] font-semibold uppercase tracking-[0.09em] text-[#64748B]">
               CRM SYNC
@@ -260,7 +261,7 @@ export function PhoneShowcase() {
           </div>
 
           {/* FLOATING CARD 4: Bottom-Left ("Workflow executed in 1.2s") */}
-          <div style={{ "--enter-delay": "0.85s" } as React.CSSProperties}
+          <div data-wake="2" style={{ "--enter-delay": "0.85s" } as React.CSSProperties}
             className="showcase-card from-left glass-floating-card rounded-xl px-3.5 py-2.5 text-[11.5px] font-medium text-[#0F172A]">
             <div className="flex items-center gap-2.5 pb-2">
               <span className="flex h-5 w-5 items-center justify-center rounded-md bg-blue-50 text-[#2563EB] shrink-0">
@@ -311,7 +312,7 @@ export function PhoneShowcase() {
         {/* RIGHT COLUMN: call transcript and review cards */}
         <div className="absolute top-[124px] inset-x-[14px] sm:left-auto sm:-right-[115px] xl:-right-[150px] z-20 flex sm:w-[300px] flex-col gap-4">
           {/* FLOATING CARD 2: Top-Right ("AI CALLER LIVE TRANSCRIPT") */}
-          <div style={{ "--enter-delay": "0.35s" } as React.CSSProperties}
+          <div data-wake="0" style={{ "--enter-delay": "0.35s" } as React.CSSProperties}
             className="showcase-card from-right glass-floating-card rounded-2xl p-4.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[9.5px] font-semibold uppercase tracking-[0.09em] text-[#64748B]">
@@ -363,15 +364,15 @@ export function PhoneShowcase() {
 
             {/* Transcript Lines */}
             <div className="space-y-1.5 text-[10.5px] leading-[1.48] text-[#334155]">
-              <p className="transcript-line truncate">
+              <p className="transcript-line truncate" style={{ "--line": 0 } as React.CSSProperties}>
                 <span className="font-semibold text-[#2563EB]">Agent:</span>{" "}
                 Welcome! Let me check availability.
               </p>
-              <p className="transcript-line truncate">
+              <p className="transcript-line truncate" style={{ "--line": 1 } as React.CSSProperties}>
                 <span className="font-semibold text-[#D97706]">Prospect:</span>{" "}
                 Looking for a 3-bed under $850k
               </p>
-              <p className="transcript-line truncate">
+              <p className="transcript-line truncate" style={{ "--line": 2 } as React.CSSProperties}>
                 <span className="font-semibold text-[#2563EB]">Agent:</span>{" "}
                 Appointment booked for tomorrow 2:00 PM
               </p>
@@ -399,7 +400,7 @@ export function PhoneShowcase() {
           </div>
 
           {/* FLOATING CARD 5: Bottom-Right ("QR SCAN COUNT") */}
-          <div style={{ "--enter-delay": "0.5s" } as React.CSSProperties}
+          <div data-wake="3" style={{ "--enter-delay": "0.5s" } as React.CSSProperties}
             className="showcase-card from-right glass-floating-card rounded-2xl p-4.5">
             <div className="text-[9.5px] font-semibold uppercase tracking-[0.09em] text-[#64748B]">
               QR SCAN COUNT

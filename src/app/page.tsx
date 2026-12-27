@@ -1,23 +1,34 @@
+import { AutopilotHeadline } from "@/components/AutopilotHeadline";
+import { AutopilotStage } from "@/components/AutopilotStage";
 import { BrandLogo } from "@/components/BrandLogo";
 import { PhoneShowcase } from "@/components/PhoneShowcase";
 import { WaitlistForm } from "@/components/WaitlistForm";
 
 const CAPABILITIES = [
-  "AI Social Media Automation",
-  "AI Caller & Sales",
-  "Google Review Automation",
+  {
+    label: "AI Social Media Automation",
+    path: "M4 5h16v11h-8l-5 4v-4H4V5ZM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01",
+  },
+  {
+    label: "AI Caller & Sales",
+    path: "M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 12l5 2v3a3 3 0 0 1-3 3A14 14 0 0 1 3 6a3 3 0 0 1 3-3Z",
+  },
+  {
+    label: "Google Review Automation",
+    path: "m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8L12 3Z",
+  },
 ];
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-dvh lg:h-dvh w-full bg-[#FAFBFD] text-[#0B1222] overflow-x-clip lg:overflow-hidden">
+    <AutopilotStage className="relative min-h-dvh lg:h-dvh w-full bg-[#FAFBFD] text-[#0B1222] overflow-x-clip lg:overflow-hidden">
       {/* Ambient architectural lighting canvas */}
       <div
         className="pointer-events-none fixed inset-0"
         aria-hidden="true"
         style={{
           background:
-            "radial-gradient(circle at 14% 22%, rgba(255, 255, 255, 0.95) 0%, transparent 45%), radial-gradient(circle at 8% 85%, rgba(226, 232, 240, 0.35) 0%, transparent 42%)",
+            "radial-gradient(ellipse 46% 60% at 0% 100%, rgba(37, 99, 235, 0.17) 0%, transparent 100%), radial-gradient(ellipse 34% 44% at 26% 40%, rgba(147, 197, 253, 0.2) 0%, transparent 100%)",
         }}
       />
 
@@ -66,46 +77,36 @@ export default function HomePage() {
 
           {/* Center Hero Content */}
           <div className="w-full max-w-[540px] mx-auto lg:mx-0 my-auto py-6 lg:py-0">
-            {/* Editorial Eyebrow */}
-            <div className="inline-flex items-center gap-3 mb-5">
-              <span
-                className="h-px w-6 bg-gradient-to-r from-[#2563EB] to-[#93C5FD]"
-                aria-hidden="true"
-              />
-              <span className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#475569]">
-                Coming Soon
-              </span>
-            </div>
+            <p className="text-[15px] font-semibold text-[#1D4ED8]">
+              Coming soon
+            </p>
 
-            {/* Headline */}
-            <h1
-              className="text-[44px] sm:text-[54px] xl:text-[64px] font-extrabold tracking-[-0.036em] leading-[1.04] bg-gradient-to-b from-[#091022] via-[#0F1B38] to-[#1E293B] bg-clip-text text-transparent"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Your Business,
-              <br />
-              On Autopilot.
-            </h1>
+            <AutopilotHeadline />
 
-            {/* Subtitle Paragraph */}
-            <p className="mt-6 text-[16px] sm:text-[17px] leading-[1.65] text-[#475569] max-w-[505px] font-normal">
+            <p className="mt-[clamp(12px,2.7dvh,26px)] text-[16px] sm:text-[17px] leading-[1.6] text-[#475569] max-w-[505px]">
               Building intelligent AI agents and autonomous workflows that
               eliminate repetitive manual operations and run your business
               operations with total autonomy.
             </p>
 
-            {/* Luxury Micro-Badges Row */}
-            <ul className="mt-7 mb-8 flex flex-wrap items-center gap-2.5 text-[12.5px] font-medium text-[#1E293B]">
-              {CAPABILITIES.map((label) => (
-                <li
-                  key={label}
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/85 px-3.5 py-1.5 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.05),inset_0_1px_0_rgba(255,255,255,1)] backdrop-blur-xs"
-                >
-                  <span
-                    className="h-1.5 w-1.5 rounded-full bg-[#2563EB] shadow-[0_0_8px_rgba(37,99,235,0.65)] shrink-0"
+            <ul className="my-[clamp(16px,3.4dvh,32px)] grid max-w-[536px] grid-cols-3 divide-x divide-[#D5DEEB] text-[13px] sm:text-[14px] font-semibold leading-[1.35] text-[#0B1222]">
+              {CAPABILITIES.map(({ label, path }) => (
+                <li key={label} className="px-3 first:pl-0 last:pr-0 sm:px-5">
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#2563EB"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="mb-2 lg:[@media(max-height:700px)]:hidden"
                     aria-hidden="true"
-                  />
-                  <span>{label}</span>
+                  >
+                    <path d={path} />
+                  </svg>
+                  {label}
                 </li>
               ))}
             </ul>
@@ -115,7 +116,7 @@ export default function HomePage() {
           </div>
 
           {/* Bottom spacer to balance vertical centering cleanly */}
-          <div className="hidden lg:block h-6" aria-hidden="true" />
+          <div className="hidden lg:block lg:[@media(max-height:700px)]:hidden h-6" aria-hidden="true" />
         </section>
 
         {/* RIGHT COLUMN: Titanium Phone Mockup & Floating Glass Cards */}
@@ -126,6 +127,6 @@ export default function HomePage() {
           <PhoneShowcase />
         </section>
       </main>
-    </div>
+    </AutopilotStage>
   );
 }
