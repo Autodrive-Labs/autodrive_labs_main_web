@@ -87,7 +87,7 @@ jobs:
           EC2_INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
         run: |
           PARAMETERS=$(jq -n \
-            --arg command "sudo /opt/autodrivelabs_web/deploy.sh '$IMAGE_URI'" \
+            --arg command "sudo /opt/autodrive_labs_web/deploy.sh '$IMAGE_URI'" \
             '{commands: [$command]}')
 
           COMMAND_ID=$(aws ssm send-command \
